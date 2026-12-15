@@ -31,7 +31,7 @@ export const SITE_CONFIG = {
   ads: {
     // Si es true, muestra marcadores con medidas en desarrollo.
     // Cambia a false cuando pegues tus scripts de anuncios en producción.
-    demoMode: true,
+    demoMode: false,
 
     // Google AdSense Client ID (ejemplo: 'ca-pub-XXXXXXXXXXXXXXXX')
     adSenseClientId: 'ca-pub-XXXXXXXXXXXXXXXX',
