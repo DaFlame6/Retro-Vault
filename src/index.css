@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --rv-bg: #101319;
+    --rv-surface: #181D27;
+    --rv-surface-alt: #202634;
+    --rv-border: #323C4F;
+    --rv-text: #E6ECF5;
+    --rv-muted: #93A1B8;
+    --rv-accent: #F59E0B;
+    --rv-accent-emerald: #10B981;
+    --rv-accent-crimson: #EF4444;
+  }
+
+  html,
+  body {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background-color: var(--rv-bg);
+    color: var(--rv-text);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-pixel {
+    font-family: 'Silkscreen', 'IBM Plex Mono', monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Crisp 16-bit chassis frame */
+.retro-panel {
+  background-color: var(--rv-surface);
+  border: 2px solid var(--rv-border);
+  box-shadow: 4px 4px 0px #07090D;
+}
+
+.retro-btn {
+  border: 2px solid #3E4A63;
+  box-shadow: 0 3px 0 #07090D;
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1), background-color 120ms ease, border-color 120ms ease;
+}
+
+.retro-btn:hover:not(:disabled) {
+  border-color: #64748B;
+}
+
+.retro-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #07090D;
+}
+
+.retro-btn-primary {
+  background-color: #F59E0B;
+  color: #101319;
+  border: 2px solid #FCD34D;
+  box-shadow: 0 3px 0 #78350F;
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1), background-color 120ms ease;
+}
+
+.retro-btn-primary:hover:not(:disabled) {
+  background-color: #FBBF24;
+}
+
+.retro-btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #78350F;
+}
+
+/* Authentic 90s Windows 95 Bevels for Minesweeper 95 */
+.win95-window {
+  background-color: #C0C0C0;
+  border-top: 3px solid #FFFFFF;
+  border-left: 3px solid #FFFFFF;
+  border-right: 3px solid #5A5A5A;
+  border-bottom: 3px solid #5A5A5A;
+}
+
+.win95-inset {
+  border-top: 3px solid #7B7B7B;
+  border-left: 3px solid #7B7B7B;
+  border-right: 3px solid #FFFFFF;
+  border-bottom: 3px solid #FFFFFF;
+}
+
+.win95-cell-closed {
+  background-color: #C6C6C6;
+  border-top: 2px solid #FFFFFF;
+  border-left: 2px solid #FFFFFF;
+  border-right: 2px solid #7A7A7A;
+  border-bottom: 2px solid #7A7A7A;
+}
+
+.win95-cell-closed:active {
+  border-top: 1px solid #7A7A7A;
+  border-left: 1px solid #7A7A7A;
+  border-right: 1px solid #7A7A7A;
+  border-bottom: 1px solid #7A7A7A;
+}
+
+.win95-cell-open {
+  background-color: #BDBDBD;
+  border: 1px solid #8E8E8E;
+}
+
+/* Classic Phosphor Monitor Palettes (apply seamlessly to UI + HTML5 Canvas) */
+.palette-rgb {
+  filter: none;
+}
+
+.palette-green {
+  filter: grayscale(100%) sepia(100%) hue-rotate(76deg) saturate(265%) brightness(1.03) contrast(1.09);
+}
+
+.palette-amber {
+  filter: grayscale(100%) sepia(100%) hue-rotate(354deg) saturate(300%) brightness(1.04) contrast(1.09);
+}
+
+.palette-monochrome {
+  filter: grayscale(100%) contrast(1.16) brightness(1.03);
+}
+
+/* Subtle CRT Scanlines & Phosphor Vignette Overlay */
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.22) 3px,
+      rgba(0, 0, 0, 0.22) 4px
+    ),
+    radial-gradient(circle at center, transparent 60%, rgba(0, 0, 0, 0.38) 100%);
+}
+
+/* Glowing Arcade Cabinet Frame Effect */
+.arcade-cabinet-outer {
+  background: radial-gradient(circle at 50% 0%, #1F2636 0%, #090B10 72%);
+  padding: 12px;
+  min-height: 100vh;
+}
+
+@media (min-width: 768px) {
+  .arcade-cabinet-outer {
+    padding: 20px 26px 24px;
+  }
+}
+
+.arcade-cabinet-bezel {
+  position: relative;
+  border-radius: 18px;
+  border: 4px solid #2A3245;
+  background-color: var(--rv-bg);
+  overflow: hidden;
+  min-height: calc(100vh - 24px);
+  box-shadow:
+    0 0 0 2px #07090D,
+    0 0 24px var(--cabinet-glow, rgba(245, 158, 11, 0.32)),
+    0 0 56px var(--cabinet-glow-soft, rgba(56, 189, 248, 0.16)),
+    inset 0 0 28px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 2px var(--cabinet-inner-ring, rgba(245, 158, 11, 0.42));
+}
+
+@media (min-width: 768px) {
+  .arcade-cabinet-bezel {
+    min-height: calc(100vh - 44px);
+  }
+}
+
+.arcade-cabinet-marquee {
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--cabinet-bar-a, #F59E0B) 22%,
+    var(--cabinet-bar-b, #38BDF8) 50%,
+    var(--cabinet-bar-a, #F59E0B) 78%,
+    transparent 100%
+  );
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-overlay {
+    animation: none;
+  }
+}
+
+/* Subtle background grid pattern for the arcade chassis */
+.bg-arcade-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}

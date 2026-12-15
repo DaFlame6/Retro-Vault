@@ -1,0 +1,6 @@
+{
+  "name": "RETRO VAULT: Classic & Arcade Hub",
+  "description": "Colección retro 8-bit y 16-bit con 6 juegos clásicos y arcade jugables en teclado, mouse y pantalla táctil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
